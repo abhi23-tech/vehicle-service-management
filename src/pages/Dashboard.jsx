@@ -3,13 +3,48 @@ import { Users, Car, Wrench, FileText } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 const Card = ({ title, value, icon: Icon, color }) => (
-  <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-lg)' }}>
-    <div style={{ backgroundColor: color, color: 'white', padding: '1rem', borderRadius: 'var(--radius-md)' }}>
+  <div
+    className="card"
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: '1.5rem' // FIXED spacing
+    }}
+  >
+    <div
+      style={{
+        backgroundColor: color,
+        color: 'white',
+        padding: '1rem',
+        borderRadius: 'var(--radius-md)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}
+    >
       <Icon size={24} />
     </div>
-    <div>
-      <div style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', fontWeight: '500' }}>{title}</div>
-      <div style={{ fontSize: '2rem', fontWeight: '700', marginTop: 'var(--space-xs)' }}>{value}</div>
+
+    <div style={{ marginLeft: '0.5rem' }}> {/* small push from icon */}
+      <div
+        style={{
+          color: 'var(--text-muted)',
+          fontSize: '0.875rem',
+          fontWeight: '500'
+        }}
+      >
+        {title}
+      </div>
+
+      <div
+        style={{
+          fontSize: '2rem',
+          fontWeight: '700',
+          marginTop: '4px'
+        }}
+      >
+        {value}
+      </div>
     </div>
   </div>
 );
